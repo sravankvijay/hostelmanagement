@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Complaint</title>
+  <style>
+    body {background: #f8f9fa; font-family: sans-serif;}
+    .container {max-width: 500px; margin: 60px auto; background: #fff; padding: 25px; border-radius: 10px;}
+    h2 {color: #1e88e5; text-align: center;}
+    label {display: block; margin-top: 15px;}
+    input, textarea {
+      width: 100%; padding: 10px; margin-top: 5px;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    button {
+      background: #1e88e5; color: white; border: none;
+      padding: 10px 15px; border-radius: 5px; margin-top: 20px; width: 100%;
+    }
+    button:hover {background: #1565c0;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Submit a Complaint</h2>
+    <form method="get" action="">
+      <label>Student Name</label>
+      <input type="text" name="student_name" required>
+
+      <label>Complaint Message</label>
+      <textarea name="message" rows="4" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p style="text-align:center; margin-top:15px;">
+      <a href="{% url 'student_home' %}">⬅ Back to Dashboard</a>
+    </p>
+  </div>
+</body>
+</html>

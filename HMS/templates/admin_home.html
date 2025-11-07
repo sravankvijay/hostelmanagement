@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 230px;
+      background: #1e88e5;
+      color: white;
+      padding-top: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .sidebar h2 {
+      text-align: center;
+      width: 100%;
+      margin-bottom: 25px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      display: block;
+      padding: 12px 25px;
+      width: 100%;
+      text-align: left;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background: #1565c0;
+    }
+    .sidebar hr {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 230px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .header {
+      background: #fff;
+      color: #1e88e5;
+      padding: 15px 25px;
+      border-bottom: 1px solid #ddd;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h2 {
+      margin: 10px 0;
+      color: #1e88e5;
+    }
+    .card p {
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #777;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>🏠 Admin Panel</h2>
+
+    <a href="{% url 'admin_home' %}"> Dashboard</a>
+    <hr>
+
+    <a href="{% url 'std_view' %}"> Add Student</a>
+    <a href="{% url 'std_list' %}"> Manage Students</a>
+
+    <hr>
+    <a href="{% url 'room_view' %}"> Add Room</a>
+    <a href="{% url 'room_list' %}"> Manage Rooms</a>
+
+    <hr>
+    <a href="{% url 'post_notice' %}"> Add Notice</a>
+    <a href="{% url 'notice_list' %}"> Manage Notices</a>
+
+    <hr>
+    <a href="{% url 'view_complaints' %}"> View Complaints</a>
+
+    <a href="{% url 'logout_view' %}" style="margin-top:auto; background:#e53935;">🚪 Logout</a>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="main">
+    <div class="header">
+      <h1>Welcome to the Admin Dashboard</h1>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h2>{{ student_count }}</h2>
+        <p>Total Students</p>
+      </div>
+      <div class="card">
+        <h2>{{ room_count }}</h2>
+        <p>Total Rooms</p>
+      </div>
+      <div class="card">
+        <h2>{{ announcement_count }}</h2>
+        <p>Total Announcements</p>
+      </div>
+      <div class="card">
+        <h2>{{ complaint_count }}</h2>
+        <p>Total Complaints</p>
+      </div>
+    </div>
+
+    <footer>
+      © {{ now|date:"Y" }} Hostel Management Admin Panel
+    </footer>
+  </div>
+
+</body>
+</html>

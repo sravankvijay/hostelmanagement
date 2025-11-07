@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        * {
+            background-color: antiquewhite;
+        }
+        .head {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Welcome to Register Page</h2>
+
+    <fieldset>
+        <div class="head">
+            <form method="post">
+                {% csrf_token %}
+
+                <div>
+                    Full Name <br><br>
+                    <input type="text" name="name" required> <br><br><br><br>
+
+                    Email <br><br>
+                    <input type="email" name="email" required> <br><br><br><br>
+
+                    Mobile No <br><br>
+                    <input type="text" name="mobile" required><br><br><br><br>
+
+                    Password <br><br>
+                    <input type="password" name="password" required><br><br><br><br>
+
+                    <button type="submit">Sign up</button>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</body>
+</html>

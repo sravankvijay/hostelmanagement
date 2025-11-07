@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Room</title>
+</head>
+<body>
+  <h2>Add New Room</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Room Number:</label>
+    <input type="text" name="room_number" required><br><br>
+
+    <label>Room Type:</label>
+    <input type="text" name="room_type" required><br><br>
+
+    <label>Capacity:</label>
+    <input type="number" name="capacity" required><br><br>
+
+    <label>Occupied:</label>
+    <input type="number" name="occupied" value="0"><br><br>
+
+    <label>Floor:</label>
+    <input type="text" name="floor"><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <button type="submit">Add Room</button>
+  </form>
+</body>
+</html>

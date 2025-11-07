@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard | Hostel Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background: #1565c0;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .content {
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to Hostel Management Portal</h1>
+  </header>
+
+  <nav>
+    <a href="{% url 'student_profile' %}">Profile</a>
+    <a href="{% url 'available_rooms' %}">Available Rooms</a>
+    <a href="{% url 'submit_complaint' %}">Submit Complaint</a>
+    <a href="{% url 'view_std_com' %}">View Complaints</a>
+    <a href="{% url 'logout_view' %}">Logout</a>
+  </nav>
+
+  <div class="content">
+    <h2>Welcome, {{ request.session.mail }}</h2>
+    <p>Use the navigation above to manage your hostel activities.</p>
+  </div>
+</body>
+</html>

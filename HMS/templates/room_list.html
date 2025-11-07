@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room List</title>
+    <style>
+        table { width: 95%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: #1e88e5; color: white; }
+    </style>
+</head>
+<body>
+    <h2 align="center">All Rooms</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Number</th><th>Type</th><th>Capacity</th><th>Occupied</th><th>Floor</th><th>Actions</th>
+        </tr>
+        {% for r in data %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.room_number }}</td>
+            <td>{{ r.room_type }}</td>
+            <td>{{ r.capacity }}</td>
+            <td>{{ r.occupied }}</td>
+            <td>{{ r.floor }}</td>
+            <td>
+                <a href="{% url 'update_room' r.id %}">Edit</a> |
+                <a href="{% url 'delete_room' r.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

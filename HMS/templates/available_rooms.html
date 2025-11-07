@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Available Rooms</title>
+  <style>
+    body {font-family: Arial; background: #f9fafb; padding: 20px;}
+    .msg {text-align: center; margin-bottom: 20px; color: green;}
+    table {width: 100%; border-collapse: collapse; background: white;}
+    th, td {border: 1px solid #ccc; padding: 10px;}
+    th {background: #1e88e5; color: white;}
+  </style>
+</head>
+<body>
+  <h2>Rooms Available for Booking</h2>
+  {% if messages %}
+  <div class="msg">
+    {% for message in messages %}
+      {{ message }}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <table>
+    <tr>
+      <th>Room Number</th>
+      <th>Room Type</th>
+      <th>Capacity</th>
+      <th>Occupied</th>
+      <th>Floor</th>
+    </tr>
+    {% for r in data %}
+    {% if not room.is_booked %}
+    <tr>
+      <td>{{ r.room_number }}</td>
+      <td>{{ r.room_type }}</td>
+      <td>{{ r.capacity }}</td>
+      <td>{{ r.occupied }}</td>
+      <td>{{ r.floor }}</td>
+    </tr>
+    {% endif %}
+    {% empty %}
+    <tr><td colspan="5" style="text-align:center;">No available rooms currently.</td></tr>
+    {% endfor %}
+  </table>
+
+  <p><a href="{% url 'student_home' %}">⬅ Back to Dashboard</a></p>
+</body>
+</html>

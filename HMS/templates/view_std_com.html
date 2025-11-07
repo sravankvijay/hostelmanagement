@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Complaints</title>
+  <style>
+    body {font-family: sans-serif; background: #f4f6f9; padding: 20px;}
+    table {width: 100%; border-collapse: collapse;}
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {background: #1e88e5; color: white;}
+    tr:nth-child(even) {background: #f9f9f9;}
+    a {color: #1565c0; text-decoration: none;}
+  </style>
+</head>
+<body>
+  <h2>Your Submitted Complaints</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Student Name</th>
+      <th>Message</th>
+      <th>Reply</th>
+      <th>Date</th>
+    </tr>
+    {% for c in complaints %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.student_name }}</td>
+      <td>{{ c.message }}</td>
+      <td>{{ c.reply|default:"Pending" }}</td>
+      <td>{{ c.date_submitted }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" style="text-align:center;">No complaints found.</td></tr>
+    {% endfor %}
+  </table>
+  <p><a href="{% url 'student_home' %}">⬅ Back to Dashboard</a></p>
+</body>
+</html>

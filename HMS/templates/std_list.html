@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <style>
+        table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: #1e88e5; color: white; }
+        a { color: #1e88e5; text-decoration: none; margin: 0 5px; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2 align="center">Registered Students</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Actions</th>
+        </tr>
+        {% for s in data %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.fullname }}</td>
+            <td>{{ s.mail }}</td>
+            <td>{{ s.mobile_no }}</td>
+            <td>
+                <a href="{% url 'update_std' s.id %}">Edit</a> |
+                <a href="{% url 'delete_std' s.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
